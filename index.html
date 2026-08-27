@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>David — Dev Mobile</title>
   <meta name="description" content="David, estudante de ADS e Mobile Developer. Apps em Flutter e Swift — do protótipo até produção.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%236ef3b5'/></svg>">
@@ -32,7 +32,10 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
 
     body {
       font-family: var(--sans);
@@ -40,6 +43,8 @@
       color: var(--text);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      min-width: 0;
       background-image:
         radial-gradient(ellipse 900px 520px at 12% -8%, #122033 0%, transparent 58%),
         radial-gradient(ellipse 700px 420px at 100% 0%, #0e1c28 0%, transparent 50%);
@@ -51,9 +56,11 @@
     img { max-width: 100%; display: block; }
 
     .wrap {
+      width: 100%;
       max-width: var(--wrap);
       margin: 0 auto;
-      padding: 0 28px;
+      padding-left: max(20px, env(safe-area-inset-left));
+      padding-right: max(20px, env(safe-area-inset-right));
     }
 
     /* ---------- nav ---------- */
@@ -64,6 +71,7 @@
       backdrop-filter: blur(16px);
       background: rgba(7, 11, 18, 0.72);
       border-bottom: 1px solid var(--border);
+      padding-top: env(safe-area-inset-top);
     }
 
     .nav-inner {
@@ -297,8 +305,18 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 12px;
+      flex-wrap: wrap;
+      gap: 10px;
       margin-bottom: 4px;
+    }
+
+    .card h3 {
+      font-size: clamp(18px, 4vw, 20px);
+      font-weight: 750;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+      min-width: 0;
+      overflow-wrap: anywhere;
     }
 
     .status {
@@ -325,18 +343,12 @@
       background: rgba(155, 183, 255, 0.1);
     }
 
-    .card h3 {
-      font-size: 20px;
-      font-weight: 750;
-      letter-spacing: -0.02em;
-      margin-bottom: 6px;
-    }
-
     .card .stack-line {
       font-family: var(--mono);
       font-size: 12.5px;
       color: var(--muted);
       margin-bottom: 14px;
+      overflow-wrap: anywhere;
     }
 
     .card-desc {
@@ -492,7 +504,7 @@
 
     .contact-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
       gap: 14px;
       max-width: 640px;
     }
@@ -545,7 +557,7 @@
     /* ---------- footer ---------- */
     footer {
       border-top: 1px solid var(--border);
-      padding: 28px 0 48px;
+      padding: 28px 0 calc(48px + env(safe-area-inset-bottom));
       color: var(--muted-2);
       font-family: var(--mono);
       font-size: 13px;
@@ -576,8 +588,8 @@
     .modal.open { display: flex; }
 
     .modal img {
-      max-width: min(420px, 90vw);
-      max-height: 90vh;
+      max-width: min(420px, 92vw);
+      max-height: 85vh;
       width: auto;
       border-radius: 20px;
       box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
@@ -593,13 +605,96 @@
     [data-reveal].in { opacity: 1; transform: none; }
 
     @media (max-width: 860px) {
-      .hero { padding-top: 56px; }
+      .hero { padding: 56px 0 48px; }
       nav.links { gap: 16px; font-size: 13px; }
+      section { padding: 32px 0 56px; }
     }
 
-    @media (max-width: 520px) {
-      nav.links { display: none; }
-      .wrap { padding: 0 18px; }
+    @media (max-width: 720px) {
+      body { background-attachment: scroll; }
+
+      .wrap {
+        padding-left: max(16px, env(safe-area-inset-left));
+        padding-right: max(16px, env(safe-area-inset-right));
+      }
+
+      .nav-inner {
+        height: auto;
+        min-height: 56px;
+        padding: 10px 0;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      nav.links {
+        gap: 14px;
+        font-size: 13px;
+      }
+
+      .hero { padding: 36px 0 40px; }
+
+      h1 { max-width: none; }
+
+      .hero-bio { max-width: none; font-size: 16px; }
+
+      .hero-stack { overflow-wrap: anywhere; line-height: 1.7; }
+
+      .hero-actions { width: 100%; }
+
+      .btn {
+        justify-content: center;
+        flex: 1 1 140px;
+        min-height: 44px;
+      }
+
+      .card { padding: 16px; }
+
+      .card-head {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .gallery {
+        height: 236px;
+        margin-right: -16px;
+        padding-right: 16px;
+      }
+
+      .gallery .shot {
+        flex: 0 0 108px;
+        width: 108px;
+      }
+
+      .gallery .shot img {
+        width: 108px;
+        height: 204px;
+      }
+
+      .contact-grid { grid-template-columns: 1fr; max-width: none; }
+
+      .contact-card { padding: 16px 18px; }
+
+      .modal { padding: 16px; }
+
+      .sub { margin-bottom: 24px; }
+    }
+
+    @media (max-width: 400px) {
+      nav.links { gap: 12px; font-size: 12.5px; }
+
+      .logo { font-size: 14px; }
+
+      .gallery .shot {
+        flex: 0 0 96px;
+        width: 96px;
+      }
+
+      .gallery .shot img {
+        width: 96px;
+        height: 184px;
+      }
+
+      .gallery { height: 216px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
