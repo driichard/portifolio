@@ -301,9 +301,10 @@
       padding: 22px;
       display: flex;
       flex-direction: column;
+      width: 100%;
       min-width: 0;
       max-width: 100%;
-      overflow: hidden;
+      overflow-x: clip;
       transition: border-color .15s ease, background .15s ease;
     }
 
@@ -359,14 +360,18 @@
       font-size: 12.5px;
       color: var(--muted);
       margin-bottom: 14px;
+      white-space: normal;
       overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     .card-desc {
       color: var(--muted);
       font-size: 14.5px;
       margin-bottom: 14px;
+      white-space: normal;
       overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     .card-desc strong { color: var(--text); font-weight: 600; }
@@ -630,8 +635,8 @@
       body { background-attachment: scroll; }
 
       .wrap {
-        padding-left: max(14px, env(safe-area-inset-left));
-        padding-right: max(14px, env(safe-area-inset-right));
+        padding-left: max(18px, env(safe-area-inset-left));
+        padding-right: max(18px, env(safe-area-inset-right));
       }
 
       .nav-inner {
@@ -707,17 +712,18 @@
       .card .stack-line { font-size: 11.5px; margin-bottom: 8px; }
 
       .card-desc {
-        font-size: 13.5px;
+        font-size: 13px;
+        line-height: 1.5;
         margin-bottom: 10px;
-        display: -webkit-box;
-        -webkit-line-clamp: 4;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
       }
 
       .facts { display: none; }
 
-      .tags { gap: 6px; margin-bottom: 10px; }
+      .tags {
+        gap: 6px;
+        margin-bottom: 10px;
+        width: 100%;
+      }
 
       .tag { font-size: 11px; padding: 4px 8px; }
 
@@ -838,7 +844,7 @@
               <h3>Alerta Golpe (BB Security)</h3>
               <span class="status wip">Integrando back-end</span>
             </div>
-            <p class="stack-line">Flutter · Node.js · MySQL · Trabalho em equipe — Banco do Brasil / Porto Digital</p>
+            <p class="stack-line">Flutter · Node.js · MySQL · Banco do Brasil / Porto Digital</p>
             <p class="card-desc">
               App mobile de <strong>detecção de golpes digitais com IA</strong>, feito em equipe
               no Porto Digital para o Banco do Brasil. O usuário cola uma mensagem ou envia um print;
@@ -940,7 +946,7 @@
               <h3>Bento Bot</h3>
               <span class="status">Concluído</span>
             </div>
-            <p class="stack-line">Python · discord.py · PostgreSQL · Trabalho em equipe — Banco do Brasil / Porto Digital</p>
+            <p class="stack-line">Python · discord.py · PostgreSQL · Banco do Brasil / Porto Digital</p>
             <p class="card-desc">
               Chatbot gamificado no Discord, feito em equipe no Porto Digital para o Banco do Brasil,
               para estudar com constância: quizzes, XP, níveis, ranking e histórico.
