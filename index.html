@@ -631,6 +631,11 @@
       cursor: default;
     }
 
+    .modal img.wide {
+      max-width: min(1120px, 94vw);
+      max-height: 90vh;
+    }
+
     [data-reveal] {
       opacity: 0;
       transform: translateY(16px);
@@ -1246,6 +1251,7 @@
           const img = shot.querySelector("img");
           modalImg.src = img.src;
           modalImg.alt = img.alt;
+          modalImg.classList.toggle("wide", scroller.classList.contains("web"));
           modal.classList.add("open");
           modal.setAttribute("aria-hidden", "false");
         });
